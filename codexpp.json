@@ -1,0 +1,41 @@
+{
+  "id": "codex-empty-reply-guard",
+  "name": "空回复守护",
+  "version": "0.2.0",
+  "description": "检测代理模型静默返回空正文，并在本轮结束前自动要求 Codex 续写一次。",
+  "engines": {
+    "codexpp": 1
+  },
+  "renderer": [
+    "renderer.js"
+  ],
+  "hooks": {
+    "Stop": [
+      {
+        "script": "hooks/stop.mjs",
+        "timeout": 10
+      }
+    ],
+    "PostModelRequest": [
+      {
+        "script": "hooks/post-model-request.mjs",
+        "timeout": 10
+      }
+    ]
+  },
+  "config": {
+    "retryEmpty": {
+      "type": "boolean",
+      "title": "空正文自动续写",
+      "description": "最终正文为空或只有占位文本时，要求 Codex 再回答一次。",
+      "default": true
+    },
+    "notify": {
+      "type": "boolean",
+      "title": "显示守护提示",
+      "description": "检测到疑似空回复时在 Codex 中显示一条简短提示。",
+      "default": true
+    }
+  },
+  "repository": "https://github.com/Benccol062/codex-empty-reply-guard"
+}

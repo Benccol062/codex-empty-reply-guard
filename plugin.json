@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-empty-reply-guard",
-  "version": "0.1.0",
-  "description": "Mitigate silent empty replies from Chat-to-Responses proxy models in Codex.",
+  "version": "0.2.0",
+  "description": "Mitigate silent empty replies from Chat-to-Responses proxy models in Codex and Codex++.",
   "author": {
     "name": "Benccol062",
     "url": "https://github.com/Benccol062"
@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "Codex Empty Reply Guard",
         "shortDescription": "Auto-retry silent empty replies once per turn.",
-        "longDescription": "A diagnostic and mitigation plugin for Codex sessions served through Chat-to-Responses protocol conversion. It detects empty or suspiciously short final replies at the Stop lifecycle event and asks Codex to continue once. It does not rewrite HTTP responses and does not fix the upstream proxy.",
+        "longDescription": "A diagnostic and mitigation plugin for Codex and Codex++ sessions served through Chat-to-Responses protocol conversion. It detects empty final replies at the Stop lifecycle event and asks Codex to continue once. It does not rewrite HTTP responses and does not fix the upstream proxy.",
         "developerName": "Benccol062",
         "category": "Developer Tools"
       }

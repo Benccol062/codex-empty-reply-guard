@@ -18,15 +18,12 @@ function normalized(value) {
 }
 
 function isSuspicious(message) {
-  if (!message) return true;
-
-  // Codex normally supplies the final assistant message here. A proxy that
-  // returns reasoning only often leaves this field null or near-empty.
-  if (message.length < 2) return true;
-
-  if (/^(we|ok|nothing|no response|继续)$/i.test(message)) return true;
-
-  return false;
+  return (
+    message.length === 0 ||
+    /^(we|ok|okay|nothing|no response|继续|暂无回复|暂无内容|无回复)$/i.test(
+      message,
+    )
+  );
 }
 
 async function main() {
@@ -45,7 +42,17 @@ async function main() {
     process.exit(0);
   }
 
-  const message = normalized(data.last_assistant_message);
+  const hasFinalMessage = Object.prototype.hasOwnProperty.call(
+    data,
+    "last_assistant_message",
+  ) || Object.prototype.hasOwnProperty.call(data, "last_agent_message");
+  if (!hasFinalMessage) {
+    process.exit(0);
+  }
+
+  const message = normalized(
+    data.last_assistant_message ?? data.last_agent_message,
+  );
   if (!isSuspicious(message)) {
     process.exit(0);
   }

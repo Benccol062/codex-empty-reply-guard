@@ -1,6 +1,6 @@
 {
   "name": "codex-empty-reply-guard",
-  "version": "0.1.0",
-  "description": "Mitigate silent empty replies from Chat-to-Responses proxy models in Codex.",
+  "version": "0.2.0",
+  "description": "Mitigate silent empty replies from Chat-to-Responses proxy models in Codex and Codex++.",
   "hooks": "./hooks/hooks.json"
 }
