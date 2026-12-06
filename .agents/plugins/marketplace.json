@@ -1,0 +1,17 @@
+{
+  "name": "codex-empty-reply-guard-marketplace",
+  "plugins": [
+    {
+      "name": "codex-empty-reply-guard",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
